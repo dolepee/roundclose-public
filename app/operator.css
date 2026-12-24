@@ -1,0 +1,87 @@
+.operator h1{font-size:clamp(2.8rem,6vw,5rem);max-width:13ch;letter-spacing:-.037em}
+.operator h2,.operator h3{letter-spacing:-.035em}
+.operator h3{font:500 1.45rem Georgia,serif;margin:1.5rem 0 .65rem}
+.operator .lead{max-width:56ch}
+.operator :focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.operator ::selection{color:var(--ink);background:#eac59a}
+.op-skip{position:absolute;top:.75rem;left:1rem;padding:.5rem 1rem;background:var(--paper);transform:translateY(-150%)}
+.op-skip:focus{transform:none;z-index:2}
+.op-notice{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.6rem 0 2rem;padding:1rem 0;border-block:1px solid var(--rim)}
+.op-notice p,.op-note,.op-muted{color:var(--muted);max-width:70ch}
+.op-notice p,.op-note{font-size:.9rem}
+.op-notice a{font-weight:700;text-underline-offset:.2em}
+.op-form{max-width:56rem;margin-top:2rem}
+.op-form fieldset{margin:0 0 1.7rem;padding:1.1rem 0 0;border:0;border-top:1px solid var(--rim);min-width:0}
+.op-form legend{font:500 1.35rem Georgia,serif;padding:0 .65rem 0 0}
+.op-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1rem}
+.op-form label,.operator-preview label{display:block;font-size:.86rem;font-weight:650;min-width:0}
+.op-form input,.op-form textarea,.operator-preview textarea{display:block;width:100%;max-width:100%;font:inherit;padding:.65rem .75rem;background:#fcfaf3;color:var(--ink);border:1px solid #9a8b73;border-radius:8px;margin-top:.25rem}
+.op-form textarea,.operator-preview textarea{font:400 .82rem/1.5 ui-monospace,monospace;resize:vertical}
+.op-form [aria-invalid=true]{border-color:var(--rust)}
+.field-error{display:block;margin-top:.25rem;color:var(--rust);font-size:.82rem}
+.op-form .op-note,.operator-preview .op-muted{margin:.55rem 0}
+.op-form button{display:inline-block;min-height:44px;padding:.65rem 1.05rem;border:1px solid var(--green);border-radius:8px;color:white;background:var(--green);cursor:pointer;font-size:.91rem;font-weight:700}
+.op-form button:hover{background:#173323}
+.op-errors{max-width:56rem;color:var(--rust);background:#f2e5d1;border:1px solid var(--rim);border-radius:12px;padding:1rem 1.2rem}
+.op-errors h2{font-size:1.4rem}
+.operator-preview{max-width:56rem;padding:1.4rem 0;border-bottom:1px solid var(--rim)}
+.operator-preview h2{font-size:2rem}
+.op-lanes{display:grid;grid-template-columns:1fr 1fr .75fr;margin:1rem 0;padding:.6rem 0;border-block:1px solid var(--rim)}
+.op-lanes>div{padding:.4rem 1rem .4rem 0}.op-lanes>div+div{padding-left:1rem;border-left:1px solid var(--rim)}
+.op-lanes dt{font-weight:670;font-size:.9rem}
+.op-lanes dd{margin:.18rem 0;font:500 1.75rem Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.op-lanes small,.op-rows small{display:block;color:var(--muted);font:.82rem/1.4 system-ui,sans-serif;margin-top:.23rem}
+.op-rows{list-style:none;margin:0;padding:0;display:grid}
+.op-rows li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.85fr);gap:.55rem 1rem;border-block-start:1px solid var(--rim);padding:.72rem 0;align-items:start;overflow-wrap:anywhere}
+.op-rows li:last-child{border-block-end:1px solid var(--rim)}
+.op-rows span{font-size:.85rem;font-variant-numeric:tabular-nums}
+.op-rows code{display:block;font-size:.7rem;color:var(--muted)}
+.op-rows .is-held{color:var(--rust);font-weight:700}.op-rows .is-queued{color:var(--green);font-weight:700}
+.op-outcomes{margin:.8rem 0 1rem;font-size:.9rem}.op-outcomes p+p{margin-top:.3rem}
+.operator-preview summary{font-weight:700;cursor:pointer}.operator-preview details label{margin:.45rem 0 .25rem}
+@media(max-width:620px){.op-grid{grid-template-columns:1fr}.op-lanes{grid-template-columns:1fr}
+.op-lanes>div+div{padding-left:0;border-left:none;border-top:1px solid var(--rim)}
+.op-rows li{grid-template-columns:1fr 1fr}.op-rows li>div{grid-column:1/-1}
+.op-rows li>.is-held,.op-rows li>.is-queued{grid-column:1/-1}}
+
+.op-reopen{max-width:56rem;margin:0 0 1.2rem}
+.op-reopen summary{font-weight:700;cursor:pointer}
+.op-reopen .op-form{margin-top:.75rem}
+.op-reopen button{margin-top:.65rem}
+.op-chain-form [hidden]{display:none}
+.op-chain-form label{margin-top:.75rem}
+.op-chain-form select{width:100%;max-width:100%;font:inherit;padding:.65rem .75rem;color:var(--ink);background:#fcfaf3;border:1px solid #9a8b73;border-radius:8px;margin-top:.25rem}
+.op-chain-form button{margin-top:1rem}
+#testnet-handoff code{overflow-wrap:anywhere}
+
+/* Standalone local native receipt view; no effect on the normal worksheet. */
+.native-receipt-view .round-app-header{display:flex;flex-wrap:wrap;gap:.4rem .7rem;height:auto;min-height:64px;padding:.45rem 0}
+.native-receipt-summary{display:block}
+.native-receipt-summary .op-lanes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.native-receipt-details{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.3rem 1rem}
+.native-receipt-details dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.native-receipt-view .op-errors{margin-top:1.25rem}
+.native-receipt-view .op-form button{margin:.75rem 0 1rem}
+@media(max-width:620px){
+ .native-receipt-summary .op-lanes,.native-receipt-details{grid-template-columns:minmax(0,1fr)}
+ .native-receipt-details dd{margin-bottom:.55rem}
+}
+
+.op-wallet-panel{padding:1rem;border:1px solid var(--rim);border-radius:10px;margin-bottom:1.6rem;overflow-wrap:anywhere}
+.op-wallet-panel h2{font-size:1.4rem;margin:0 0 .55rem}
+.op-wallet-panel p{margin:0 0 .75rem}
+.op-wallet-panel [role=status]{margin:.6rem 0 0}
+.op-wallet-panel button:disabled{opacity:.70;cursor:wait}
+
+.op-approval { overflow-wrap: anywhere; }
+.op-approval button, .op-approval label { min-height: 44px; }
+.op-approval input[type="checkbox"] { width: 1.15rem; min-height: 1.15rem; margin-inline-end: .5rem; }
+.op-approval :focus-visible { outline: 3px solid #385ba6; outline-offset: 3px; }
+
+.op-recovery { overflow-wrap: anywhere; }
+.op-recovery dd { min-width: 0; }
+
+/* Local public participant entry only. */
+.native-public-choices{display:block;max-width:56rem}
+.native-public-choices .op-form{margin-top:.75rem}
+.native-public-choices h2{margin-top:1.2rem}

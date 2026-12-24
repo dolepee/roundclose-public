@@ -1,0 +1,46 @@
+{
+  "schema": "roundclose/contract-reproduction-pins/v1",
+  "sourceInputs": {
+    "baseline/src/lib.rs": "c5ec879031e3b68bd3b5e12489ca26b2f446ec268853806c5f73a7d8ce08eabb",
+    "baseline/src/math.rs": "45138eeb9df8c5aecb252cf11fa39c620020361cf5e9e7f5b97b76e26f9593e1",
+    "baseline/Cargo.toml": "347566f3dd31473ee1959c9e6a559fbc681d4c49a5dae7cff484c7013801cda8",
+    "baseline/Cargo.lock": "39922db1af1c60ed30e2b2374dd5050acbfa339d478aaa8a24977fcb922eae04",
+    "baseline/native-harness/Cargo.toml": "f44935c04624ae14466487198ce6d85b429ef8af18a1efc369347068e9bc19d8",
+    "baseline/native-harness/Cargo.lock": "550fff40c8ed29b76c74a34298cf6918752039beb55ca43bb0eef4ee620f9929",
+    "baseline/native-harness/tests/native_xlm.rs": "69d41b9b56ac0631ffbc955a96696219fbabafb855ea7065e5ce2d86bcae5198",
+    "baseline/native-harness/tests/payout.rs": "ac6bed42278fb6c2a9f669b4242398da9de76d7f028f8bef419d6dc4d53e1864",
+    "baseline/tests/math.rs": "30ea5ef5843583b7bc18fe5bfa1637d572d79ac3b6982431be32ee877bc93c8a",
+    "baseline/app/organizer-testnet-identity.cjs": "7986c8820d7b2716c7f98b1f0cf6e9e2a34e6a5688f82901d6ee54478906cdd0",
+    "evidence/ordinary-xdr/storage-observed.json": "49461d7ca1382c550ac1b5319eee08956737487ca8bfbf877b057b5484c14cb5"
+  },
+  "sorobanSdk": "25.1.0",
+  "rustMinimumDocumented": "1.96.0",
+  "toolchainStartingPoint": "1.96.0",
+  "historicalExactCompilerKnown": false,
+  "target": "wasm32v1-none",
+  "cargoBuildFlags": [
+    "--locked",
+    "--release",
+    "--target",
+    "wasm32v1-none",
+    "--target-dir",
+    "target"
+  ],
+  "expectedWasmPath": "baseline/target/wasm32v1-none/release/roundclose_bounded.wasm",
+  "expectedWasmSha256": "23d4792c37fa1acb724dade5abbd3bee5fb87073565ab94a69d80144fe9f6dd2",
+  "expectedHashProvenance": {
+    "kind": "previously-observed-public-stellar-testnet-contract-code-hash",
+    "network": "Stellar Testnet",
+    "ordinaryRound": "CAHY6X2GIWMQW5MCMFLRZJWR2S2DOX4HNDTN5KWJ5CHSBHEBLPS46SHT",
+    "deployTransaction": "c355c3847e578257cd49ff8fbd3fcefce8014a1cd7af3264dc0cb84797b322ea",
+    "fundTransaction": "e5a205970ac1a267419cf6f33a6df6bd706b75006f6a5d510c1d383a9e61be9e",
+    "verifiedBy": "original public constructor and recorded contract storage, exact local historical receipt verifier"
+  },
+  "verificationAtExport": {
+    "sourcePinsVerified": true,
+    "nativeWasmRebuilt": false,
+    "nativeHarnessRerun": false,
+    "sourceToDeployedWasmByteMatchVerified": false,
+    "reason": "Cargo and rustc unavailable in the current cloud environment; no toolchain installation attempted"
+  }
+}

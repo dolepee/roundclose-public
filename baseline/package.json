@@ -1,0 +1,8 @@
+{
+  "name":"roundclose-bounded-private",
+  "version":"0.2.0",
+  "private":true,
+  "engines":{"node":">=22"},
+  "scripts":{"trial": "node testnet.cjs"},
+  "dependencies":{"@stellar/stellar-sdk":"17.5.0","@stellar/varial-sdk":"7.0.0"}
+}

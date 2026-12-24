@@ -1,0 +1,51 @@
+{
+  "source": "Official Stellar Lab contract storage export; observed read only",
+  "scope": "Historical public state; last-updated ledger derived from validated funding receipt. No same-head live authority.",
+  "contract": "CAHY6X2GIWMQW5MCMFLRZJWR2S2DOX4HNDTN5KWJ5CHSBHEBLPS46SHT",
+  "wasmHash": "23d4792c37fa1acb724dade5abbd3bee5fb87073565ab94a69d80144fe9f6dd2",
+  "lastUpdatedTime": "12/23/2026, 17:37:38 UTC",
+  "ttl": 6534578,
+  "policy": {
+    "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "baseline": [
+      "6000000",
+      "2000000",
+      "1000000"
+    ],
+    "claim_end": 6413618,
+    "decision_end": 6409298,
+    "dispute": 1,
+    "recipient_cap": "10000000",
+    "recipients": [
+      "GBWHC3BIMK2TJ7EXYWTBGJXHQWOW3LE4YCE4KULW4LZR5PICOLQVDJBF",
+      "GDJJZXD3MTKB3TUL62T7N5NGP6YOR6E2KCYSXZCL5FBYLICWB5VQEREN",
+      "GCQBMOJ6PRAAJOP6X44GTQY3UNKLED37YCOYKUO52C4LNJ6MA66VRTIM"
+    ],
+    "reviewers": [
+      "GCIHRWCAVOUVKEUFBE3DO2IMJCZP7NGHHCTJLHWDLFVRLZQTFASOGR63",
+      "GAOODW6UZOSUZWJM37S7QFK6WYK3UF6P5FGCHSYM57BPHVVHL22EU6RT",
+      "GAPLEH7YCLJ73ENX4DU3FBAUXPSRMDSMI5RVUT5O5YGYQQ53IPQBH2MY"
+    ],
+    "sponsor": "GAIUUISUBNQSHBBOKPV56CJQCUMGBCOJXUM5ZAO5FJWGHAIX2YPHNO2R"
+  },
+  "state": {
+    "approvals": 0,
+    "base_paid": 0,
+    "closed": false,
+    "decision": [
+      "Pending"
+    ],
+    "funded": true,
+    "rejections": 0,
+    "total_paid": "0",
+    "total_refunded": "0",
+    "tranche_expired": false,
+    "tranche_paid": 0
+  },
+  "bonuses": [
+    "1714286",
+    "0",
+    "285714"
+  ],
+  "pool": "9000000"
+}

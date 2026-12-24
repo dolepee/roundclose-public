@@ -1,0 +1,19 @@
+{
+  "schema": "roundclose/judge-source-export-candidate/v1",
+  "baseArchiveSha256": "810af03a26b0f081014b6b8d3e0f615d3c2dd07329fcf35e7cb814c6c318beec",
+  "reviewedEvidenceOverlaySha256": "4222f497baa5c735e993adc115acdb347463c7bcc2891584f3f9c59f98beacc7",
+  "upstreamCommit": "25ceca95727480c3ab690ef1ba1ba586a1fbb4cf",
+  "scope": "clean prospective source-only candidate, not public, no private execution/operator/consent artifacts",
+  "publicNativeLiveActions": false,
+  "credentialScanLimit": "Source export only, not original Git history or proof of no secrets",
+  "intentionalFixtureUrlMatches": [
+    "baseline/app/native-participant-https.test.cjs contains only intentional malformed .example userinfo test URLs"
+  ],
+  "originalRecordedTimeoutExhibitSha256": "7e7b0a768ae8199712f6aa15f31b603e1a918f151d35339ae7bdbf82ce57e7bd",
+  "productPresentationOnlyDerivedSha256": "1e184785f795db4b27ff6948a7689387f1d00ea4316e23ca472860499eea116f",
+  "derivation": "Original immutable exhibit remains exact bytes; private product renders same original body with only same-origin Home and Back to evidence nav links.",
+  "contractBuildPinsSha256": "eb0bf33169d6af32dcb245cbe2a6d42c25f27faa9b8a5bab44299e31b59780a4",
+  "nativeRustCompilerAndCargoAvailableAtExport": false,
+  "freshSourceToDeployedWasmByteMatchVerified": false,
+  "supersedesSourceCandidateSha256": "4e99d0d3587d304598912d9e5410899da21e83de2b7151d9ed3113eca016e5ef"
+}

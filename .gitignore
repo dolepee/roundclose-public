@@ -1,0 +1,11 @@
+node_modules/
+target/
+.private/
+.env
+.env.*
+*.key
+*.pem
+wallet-keys/
+private-journals/
+qa/*.png
+__pycache__/

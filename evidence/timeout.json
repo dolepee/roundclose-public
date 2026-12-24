@@ -1,0 +1,64 @@
+{
+  "schema": "roundclose/recorded-historical-timeout-evidence/v1",
+  "network": "Stellar Testnet",
+  "round": "CBDZTTTNPIRMOZMV3SQ4YTCXMCPVC5QKBPMUYIM4LTQL3VAMBVCPITOT",
+  "evidenceSource": {
+    "name": "RoundClose-Testnet-Final-Timeout-Lifecycle-Proof.json",
+    "sourceSha256": "b746f5216c94a9d0eb826e40b9f8d9a812513779f82f8409a00e911675fbae95",
+    "recordedOn": "2026-12-22"
+  },
+  "freshVerificationPerformed": false,
+  "usableAsLiveVerifierInput": false,
+  "containsRawReceiptOrLedgerXdr": false,
+  "writesEnabled": false,
+  "heldApprovalOrPayoutProved": false,
+  "verifiedStateAsOfRecordedLedger": {
+    "ledger": 6387166,
+    "closed": true,
+    "decision": "Expired",
+    "approvalCount": 0,
+    "rejectionCount": 0,
+    "claimEnd": 6387084,
+    "decisionEnd": 6386364,
+    "totalsStroops": {
+      "funded": "9000000",
+      "paid": "6000000",
+      "refunded": "3000000",
+      "remaining": "0"
+    }
+  },
+  "recordedReceipts": [
+    {
+      "kind": "deployment",
+      "hash": "078ccfbedbaadb17ea4c3d6d660fb48d48d3deff8864901ae0625b67d752e19d",
+      "ledger": 6385686,
+      "applicationOrder": 10,
+      "publicReceiptUrl": "https://horizon-testnet.stellar.org/transactions/078ccfbedbaadb17ea4c3d6d660fb48d48d3deff8864901ae0625b67d752e19d"
+    },
+    {
+      "kind": "funding",
+      "hash": "ed84c74765ff0974d2f5321dc7a852473a17aefb57b9200dae096cd1d9a5743e",
+      "ledger": 6386079,
+      "applicationOrder": 26,
+      "publicReceiptUrl": "https://horizon-testnet.stellar.org/transactions/ed84c74765ff0974d2f5321dc7a852473a17aefb57b9200dae096cd1d9a5743e",
+      "amountStroops": "9000000"
+    },
+    {
+      "kind": "clear-grant",
+      "hash": "39537c16a0bc2aeb56dccab89c52a18c186ea908ec3874440c36bd0b449ce430",
+      "ledger": 6386883,
+      "applicationOrder": 15,
+      "publicReceiptUrl": "https://horizon-testnet.stellar.org/transactions/39537c16a0bc2aeb56dccab89c52a18c186ea908ec3874440c36bd0b449ce430",
+      "amountStroops": "6000000"
+    },
+    {
+      "kind": "sponsor-refund",
+      "hash": "16ece8bf4d961510192db7cfeb51011afa536cde9eee48c66c461f82acf1e62e",
+      "ledger": 6387150,
+      "applicationOrder": 32,
+      "publicReceiptUrl": "https://horizon-testnet.stellar.org/transactions/16ece8bf4d961510192db7cfeb51011afa536cde9eee48c66c461f82acf1e62e",
+      "amountStroops": "3000000"
+    }
+  ],
+  "reviewerNotice": "This offline exhibit reproduces the previously independently verified Testnet timeout. It neither re-fetches records nor checks current state. Its four public receipt links are references, not a fresh verifier result."
+}

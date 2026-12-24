@@ -1,0 +1,63 @@
+'use strict';
+const {test}=require('node:test'), assert=require('node:assert/strict');
+const {fixture}=require('./payout-browser-fixture.cjs');
+const {createApp}=require('./server.cjs');
+const {plannerInput}=require('./operator-model.cjs');
+async function listen(t,app){
+ await new Promise(r=>app.listen(0,'127.0.0.1',r));t.after(()=>app.close());
+ const base='http://127.0.0.1:'+app.address().port;
+ return {get:path=>fetch(base+path),post:(p,data,headers)=>fetch(base+p,{method:'POST',headers,body:new URLSearchParams(data)})};
+}
+test('the organizer custom board creates a same-round payout desk with unsigned preview and verified receipts',async t=>{
+ const {app,registry:r,promote,metrics}=fixture();
+ const {get,post}=await listen(t,app);
+ const practice=await get('/review/practice');
+ assert.doesNotMatch(await practice.text(),/Open payouts for this exact round/);
+ const attach=await post('/organizer/chain',{savedDraft:JSON.stringify(plannerInput(r.fields)),phase:'attach',assetIssuer:r.issuer,saltHex:r.salt,deployHash:r.deploy,fundHash:r.fund});
+ assert.equal(attach.status,200);
+ const attached=await attach.text();
+ const path=attached.match(/href="(\/payouts\/round\/[a-f0-9]{32})">Open payouts for this exact round/)?.[1];
+ assert.ok(path);
+ const open=await get(path);
+ assert.equal(open.status,200);
+ const html=await open.text();
+ assert.match(html,/0\.9 funded · 0 paid · 0 refunded · 0\.9 remaining/);
+ assert.match(html,/0\.3 test RCUSD stays held/);
+ assert.doesNotMatch(html,/Payment from the disputed award/);
+ const cf={method:'claim_base',index:'0'};
+ assert.equal((await post(path+'/prepare',{...cf,source:r.recipient},{origin:'https://example.invalid'})).status,422);
+ assert.equal((await post(path+'/prepare',{...cf,source:r.fields.sponsor})).status,422);
+ assert.equal(metrics().prepareCount,0);
+ const prep=await post(path+'/prepare',{...cf,source:r.recipient});
+ assert.equal(prep.status,200);
+ const ph=await prep.text();
+ assert.match(ph,/Unsigned transaction only/);assert.match(ph,/0\.0024 test XLM/);
+ assert.match(ph,/0\.9 funded · 0 paid · 0 refunded · 0\.9 remaining/);
+ assert.match(ph,/payout-envelope/);
+ assert.doesNotMatch(ph,/Exact payout or refund receipt verified/);
+ const pending=await post(path+'/receipt',{...cf,hash:r.receipts.missing});
+ assert.equal(pending.status,200);
+ assert.match(await pending.text(),/Check the same hash again/);
+ const bad=await post(path+'/receipt',{...cf,hash:r.receipts.wrong});
+ assert.equal(bad.status,422);
+ assert.doesNotMatch(await bad.text(),/Exact payout or refund receipt verified/);
+ const good=await post(path+'/receipt',{...cf,hash:r.receipts.fixed});
+ assert.equal(good.status,200);
+ const gh=await good.text();
+ assert.match(gh,/Exact payout or refund receipt verified/);
+ assert.match(gh,/0\.9 funded · 0\.6 paid · 0 refunded · 0\.3 remaining/);
+ assert.doesNotMatch(gh,/id="payout-source-0"/);
+ promote();
+ const check=await get(path);assert.match(await check.text(),/Payment from the disputed award/);
+ const b=await post(path+'/receipt',{method:'claim_tranche',index:'0',hash:r.receipts.bonus});
+ assert.equal(b.status,200);assert.match(await b.text(),/0\.9 funded · 0\.9 paid · 0 refunded · 0 remaining/);
+ assert.equal(metrics().prepareCount,1);
+ assert.equal((await get('/payouts/round/'+'a'.repeat(32))).status,404);
+});
+test('offline practice has no custom payouts and no provider activity',async t=>{
+ const stop=()=>assert.fail('unexpected activity');
+ const {get}=await listen(t,createApp({localOnly:true,readModel:stop,organizerChain:stop,
+  settlementApi:{getNetwork:stop,getAccount:stop,simulateTransaction:stop,getTransaction:stop}}));
+ assert.equal((await get('/payouts/round/'+'a'.repeat(32))).status,403);
+ assert.doesNotMatch(await (await get('/')).text(),/Open payouts for this exact round/);
+});

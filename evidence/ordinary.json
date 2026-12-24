@@ -1,0 +1,27 @@
+{
+  "schema": "roundclose/public-safe-recorded-funded-ordinary-evidence/v1",
+  "network": "Stellar Testnet",
+  "round": "CAHY6X2GIWMQW5MCMFLRZJWR2S2DOX4HNDTN5KWJ5CHSBHEBLPS46SHT",
+  "recordedDate": "2026-12-23",
+  "freshLiveCheckByThisExhibit": false,
+  "verificationLedger": 6404767,
+  "verifiedFunded": true,
+  "fundedStroops": "9000000",
+  "decisionEnd": 6409298,
+  "claimEnd": 6413618,
+  "reviewerVoteReceiptsVerified": false,
+  "heldPayoutReceiptVerified": false,
+  "settlementNotYetVerified": true,
+  "deploy": {
+    "hash": "c355c3847e578257cd49ff8fbd3fcefce8014a1cd7af3264dc0cb84797b322ea",
+    "ledger": 6404322,
+    "applicationOrder": 57,
+    "feeStroops": "10191089"
+  },
+  "fund": {
+    "hash": "e5a205970ac1a267419cf6f33a6df6bd706b75006f6a5d510c1d383a9e61be9e",
+    "ledger": 6404760,
+    "applicationOrder": 23,
+    "feeStroops": "212651"
+  }
+}

@@ -1,0 +1,8 @@
+/target/
+/node_modules/
+/.private/
+/evidence/
+/.env
+
+/native-harness/target/
+/native-harness/test_snapshots/
