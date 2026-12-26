@@ -1,0 +1,40 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/ledgers/6450654"
+    },
+    "transactions": {
+      "href": "https://horizon-testnet.stellar.org/ledgers/6450654/transactions{?cursor,limit,order}",
+      "templated": true
+    },
+    "operations": {
+      "href": "https://horizon-testnet.stellar.org/ledgers/6450654/operations{?cursor,limit,order}",
+      "templated": true
+    },
+    "payments": {
+      "href": "https://horizon-testnet.stellar.org/ledgers/6450654/payments{?cursor,limit,order}",
+      "templated": true
+    },
+    "effects": {
+      "href": "https://horizon-testnet.stellar.org/ledgers/6450654/effects{?cursor,limit,order}",
+      "templated": true
+    }
+  },
+  "id": "03a601772485753524f06927b5af0809c719e256e5328d7cc50bb8aa13b99a72",
+  "paging_token": "27705347967811584",
+  "hash": "03a601772485753524f06927b5af0809c719e256e5328d7cc50bb8aa13b99a72",
+  "prev_hash": "f06c0a2c4af35dfd62529aeecebd7457055ebce4fa9f9ff990a6a246a5ab2792",
+  "sequence": 6450654,
+  "successful_transaction_count": 33,
+  "failed_transaction_count": 4,
+  "operation_count": 33,
+  "tx_set_operation_count": 40,
+  "closed_at": "2026-12-26T09:22:10Z",
+  "total_coins": "100000000000.0000000",
+  "fee_pool": "12815227.8634801",
+  "base_fee_in_stroops": 100,
+  "base_reserve_in_stroops": 5000000,
+  "max_tx_set_size": 200,
+  "protocol_version": 30,
+  "header_xdr": "AAAAHvBsCixK8139YlKa7s69dFcFXrzk+p+f+ZCmokalqyeScxVNWwv48iiNaURR5iVbE0RG6gaciyniBIip9aBRxToAAAAAay+HQgAAAAAAAAADAAABorGoWl0AAAAAtV0Qsrt9KE7VwDpHpeG1kMkPV4NVRxzEUHu+ggTSPIsAAABAMc3YcmJpMVw1POfoHIrSPEjENUnSNuSjU4NgmlfUqUHup7ppVDe5g+KNCxkBlUv2Sb2juHprLZAynVWWPtsMAUivnxihqhOUz270Fuy9ZxL9K3tfZoY6wOHrXJ2lgMOE+yKV+dLbw3mAkjq2ZZhDL4cK/FepovXx9XtUdrufgiIAYm3eDeC2s6dkAAAAAHSNxwuRMQAAAAAAAAAAABZTmAAAAGQATEtAAAAAyJi3bATWXM+xw4USODj4bGyXPZGlbq0wVuBBsNPJKiAgA9sz3vz1QE1twy+f70wSsm+oVzgGq/7TISWfg+tuWd8b/S4Ol5iUjZkLLzDbNJt2ZEvTRY4q1wKSSGRm3LkiudagLr30gwHyZqrZeJzjR4hxJnYj1fqpC48clitFun9VAAAAAA=="
+}

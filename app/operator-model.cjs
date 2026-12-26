@@ -208,4 +208,4 @@ function reopenDraft(raw) {
     return { data: blank(), draftError: 'The saved draft label does not match its addresses. Return to the worksheet and copy it again.' };
   return { ...result, mode: 'reopened' };
 }
-module.exports = { blank, sample, inspectDraft, draftCredentialFields, draftProvenance, plannerInput, reopenDraft, DRAFT_LIMIT, tokens, units };
+module.exports = { blank, sample, inspectDraft, draftCredentialFields, draftProvenance, plannerInput, reopenDraft, DRAFT_LIMIT, tokens, units, deterministicRejectedBonus: bonuses };

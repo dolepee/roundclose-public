@@ -1,0 +1,123 @@
+{
+  "schema": "roundclose/static-browser-qualification/v1",
+  "scope": "Independent real browser qualification of exact locally served static bundle and branded signed-out production Pages site, with bounded public native-XLM state reads.",
+  "staticManifestSha256": "23482faeb970c8a0bcc5714e2874b3b9e3d6b30f812a871ac28d4709d12b0491",
+  "viewportsPx": [
+    320,
+    390,
+    768,
+    1280,
+    1440
+  ],
+  "practiceChecks": [
+    "default approval lifecycle",
+    "timeout lifecycle",
+    "rejection lifecycle",
+    "custom 2-recipient roster",
+    "custom 16-recipient roster",
+    "manifest export",
+    "tampered manifest refusal",
+    "manifest import",
+    "close"
+  ],
+  "distinctEvidenceReceiptLinks": 13,
+  "historicalExhibitLinks": 4,
+  "offlineUnexpectedEgress": 0,
+  "pageErrors": 0,
+  "horizontalOverflow": false,
+  "oneManualDirectRead": {
+    "checkedAt": "2026-12-26T10:00:15Z",
+    "network": "Stellar Testnet",
+    "round": "CC7HYETPFLOEH7ARD46Q2CVXA6YLFHSXM4UHED53ISKCAVFBV6QSBR7Q",
+    "ledger": 6451111,
+    "headerHash": "ef80d9246c7e78c6dc56794d766ace12cc026b03567c785278cce81207d7167d",
+    "state": "Approved",
+    "closed": true,
+    "committedStroops": "9000000",
+    "paidStroops": "8000000",
+    "refundedStroops": "1000000",
+    "remainingStroops": "0",
+    "nativeBalanceStroops": "0",
+    "applicationRequests": [
+      "getNetwork",
+      "getLedgerEntries",
+      "Horizon exact ledger header",
+      "getLedgers"
+    ],
+    "applicationStatusCodes": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "browserPreflightRequests": 3,
+    "browserPreflightStatusCodes": [
+      200,
+      200,
+      200
+    ],
+    "gatewayCors": "wildcard",
+    "horizonCors": "exact local browser origin",
+    "walletOrWrite": false,
+    "receiptProvenanceVerified": false
+  },
+  "publicOriginQualification": {
+    "checkedAt": "2026-12-26T10:14:40Z",
+    "origin": "https://roundclose.dolepee.com",
+    "network": "Stellar Testnet",
+    "round": "CC7HYETPFLOEH7ARD46Q2CVXA6YLFHSXM4UHED53ISKCAVFBV6QSBR7Q",
+    "staticAssetFilesMatched": 11,
+    "securityHeadersMatched": true,
+    "privatePathsStatus": 404,
+    "testedViewportPx": 390,
+    "practiceChecks": [
+      "default approval lifecycle",
+      "timeout lifecycle",
+      "rejection lifecycle",
+      "custom two-recipient roster",
+      "manifest export",
+      "tampered manifest refusal",
+      "manifest import",
+      "close"
+    ],
+    "distinctEvidenceReceiptLinks": 13,
+    "historicalExhibitLinks": 4,
+    "unexpectedPracticeEgress": 0,
+    "pageErrors": 0,
+    "horizontalOverflow": false,
+    "oneManualDirectRead": {
+      "ledger": 6451284,
+      "headerHash": "e4c3540c341b24a392aea66d000515ed759b97cd0853db8f6ff99018ec8ab87a",
+      "state": "Approved",
+      "closed": true,
+      "committedStroops": "9000000",
+      "paidStroops": "8000000",
+      "refundedStroops": "1000000",
+      "remainingStroops": "0",
+      "nativeBalanceStroops": "0",
+      "applicationRequests": [
+        "getNetwork",
+        "getLedgerEntries",
+        "Horizon exact ledger header",
+        "getLedgers"
+      ],
+      "applicationStatusCodes": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "browserPreflightRequests": 3,
+      "browserPreflightStatusCodes": [
+        200,
+        200,
+        200
+      ],
+      "gatewayCors": "wildcard",
+      "horizonCors": "exact branded browser origin",
+      "walletOrWrite": false,
+      "receiptProvenanceVerified": false
+    }
+  },
+  "limitations": "Independent browser observations attest the tested exact site and bounded provider responses at the recorded ledger/time; not retained raw response replay, a cryptographic inclusion proof, or proof of present eligibility. Later providers or Testnet state may change. No wallet/signing/submission was tested or enabled."
+}

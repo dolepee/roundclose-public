@@ -9,3 +9,4 @@ wallet-keys/
 private-journals/
 qa/*.png
 __pycache__/
+cloudflare-dist/

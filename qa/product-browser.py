@@ -2,7 +2,7 @@ from pathlib import Path
 import os, subprocess, re, time, json
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parent.parent
-proc=subprocess.Popen(['node','app/native-public-release.cjs','--product-fixture'],cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+proc=subprocess.Popen(['node','app/product-readonly-release.cjs'],cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
 try:
  origin=re.search(r'http://127\.0\.0\.1:\d+',proc.stdout.readline()).group()
  report=[]
@@ -29,11 +29,11 @@ try:
    assert page.locator('svg[role=img]').count()==1
    fit()
    if width in (390,1440):page.screenshot(path=str(root/'qa'/f'overview-{width}.png'),full_page=True)
-   page.get_by_role('link',name='Try the product').click()
+   page.get_by_role('link',name='Open practice workspace').click()
    label('Builder awards').wait_for();fit()
    # Draft validates edited cap and rejects no headroom without losing prior state.
    page.get_by_label('Maximum award per recipient').fill('600')
-   page.get_by_label('Open Workshop').fill('600')
+   csv=page.get_by_label('Grant roster CSV'); original_csv=csv.input_value(); changed=original_csv.splitlines(); cells=changed[2].split(',');cells[2]='600';changed[2]=','.join(cells);csv.fill('\n'.join(changed))
    button('Validate and update draft').click()
    assert page.get_by_role('alert').is_visible()
    page.get_by_label('Round title').fill('Community awards')
@@ -79,9 +79,9 @@ try:
    assert page.get_by_text('No held claim available').is_visible()
    fit()
    # Recorded evidence is always independent of this simulated session.
-   page.get_by_role('link',name='Testnet evidence',exact=True).click()
+   page.get_by_role('link',name='Evidence',exact=True).click()
    label('What actually happened.').wait_for()
-   assert page.locator('a[href^="https://horizon-testnet.stellar.org/transactions/"]').count()==6
+   assert page.locator('a[href^="https://horizon-testnet.stellar.org/transactions/"]').count()==13
    assert page.get_by_text('No verified receipt in this exhibit yet',exact=True).count()==3
    assert page.get_by_text('Practice only',exact=True).count()==0
    fit()
@@ -89,13 +89,13 @@ try:
    page.get_by_role('link',name='Open the preserved original exhibit.').click()
    assert page.locator('a[href^="https://horizon-testnet.stellar.org/transactions/"]').count()==4
    fit()
-   page.goto(origin+'/guide');page.get_by_role('link',name='paired participant fixture').click()
-   assert page.get_by_text('Synthetic fixture',exact=False).count()>0
-   page.get_by_role('link',name='Back to Home').click()
+   page.goto(origin+'/guide');page.get_by_role('link',name='Inspect live round',exact=True).last.click()
+   assert page.get_by_text('One manual read, no writes.',exact=True).count()==1
+   page.get_by_role('link',name='RoundClose home',exact=True).click()
    assert 'Everyone else can collect.' in page.locator('h1').inner_text()
    assert external==[],external
    assert errors==[],errors
-   report.append({'viewport':f'{width}×{height}','paths':'draft validation, approval and claim, timeout, rejection bonuses, evidence, original historical exhibit and legacy navigation','external':0,'pageErrors':0,'horizontalOverflow':False})
+   report.append({'viewport':f'{width}×{height}','paths':'draft validation, approval and claim, timeout, rejection bonuses, evidence, original historical exhibit and native read-only form navigation','external':0,'pageErrors':0,'horizontalOverflow':False})
    context.close()
   browser.close()
  print(json.dumps(report,indent=2))

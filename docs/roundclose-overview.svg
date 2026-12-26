@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="338" viewBox="0 0 1024 338" role="img" aria-labelledby="title desc">
+<title id="title">RoundClose: one dispute does not stop cleared payouts</title>
+<desc id="desc">Actual Stellar Testnet lifecycle: a sponsor locked 0.9 test XLM. 0.6 paid before the reviewers approved; after two distinct votes 0.2 paid; 0.1 returned to sponsor after cutoff; zero remained.</desc>
+<rect width="1024" height="338" rx="22" fill="#16332b"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#f4f7ed">
+<text x="36" y="43" font-size="15" font-weight="bold" letter-spacing="1.5" fill="#d7e948">ROUNDCLOSE  /  RECORDED STELLAR TESTNET</text>
+<text x="36" y="88" font-size="34" font-weight="bold">One disputed award.</text>
+<text x="36" y="129" font-size="34" font-weight="bold">Everyone else can collect.</text>
+<rect x="36" y="158" width="952" height="9" rx="4" fill="#68847b"/><rect x="36" y="158" width="635" height="9" rx="4" fill="#d7e948"/>
+<text x="36" y="187" font-size="14">0.9 test XLM committed  ·  0.6 paid before the second review vote</text>
+<rect x="36" y="212" width="289" height="90" rx="13" fill="#284b40"/>
+<rect x="342" y="212" width="289" height="90" rx="13" fill="#284b40"/>
+<rect x="648" y="212" width="340" height="90" rx="13" fill="#284b40"/>
+<text x="54" y="239" font-size="14" fill="#c6d8cc">CLEAR AWARD</text><text x="54" y="273" font-size="27" font-weight="bold">0.6 XLM paid</text><text x="54" y="290" font-size="11" fill="#d7e948">Before either vote</text>
+<text x="360" y="239" font-size="14" fill="#c6d8cc">HELD AWARD</text><text x="360" y="273" font-size="27" font-weight="bold">0.2 XLM paid</text><text x="360" y="290" font-size="11" fill="#d7e948">After two distinct approvals</text>
+<text x="666" y="239" font-size="14" fill="#c6d8cc">FINAL CLOSE</text><text x="666" y="273" font-size="27" font-weight="bold">0.1 XLM refunded</text><text x="666" y="290" font-size="11" fill="#d7e948">0 remaining · fixed sponsor</text>
+<text x="36" y="323" font-size="12" fill="#c6d8cc">25–26 December 2026  ·  Seven actual receipts  ·  Testnet funds only  ·  Not a production custody service</text>
+</g></svg>

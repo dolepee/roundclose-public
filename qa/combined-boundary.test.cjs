@@ -14,6 +14,6 @@ test('combined native wallet mount is explicit, same-origin-only, not default/pu
   a.equal((await fetch(s.origin+'/api/send',{method:'POST',headers:{'content-type':'application/json'},body:'{}'})).status,403);
   a.equal((await fetch(s.origin+'/api/send',{method:'POST',headers:{origin:s.origin,'content-type':'application/json'},body:'{}'})).status,403);
   a.equal((await fetch(s.origin+'/api/send')).status,404);
-  const evidence=await(await fetch(s.origin+'/evidence')).text();a.equal((evidence.match(/href="https:\/\/horizon-testnet.stellar.org\/transactions\//g)||[]).length,6);a.doesNotMatch(evidence,/Synthetic QA only/);
+  const evidence=await(await fetch(s.origin+'/evidence')).text();a.equal((evidence.match(/href="https:\/\/horizon-testnet.stellar.org\/transactions\//g)||[]).length,13);a.doesNotMatch(evidence,/Synthetic QA only/);
  }finally{await s.close();}
 });

@@ -10,12 +10,24 @@
   },
   "private": true,
   "scripts": {
-    "start": "node app/native-public-release.cjs",
+    "start": "node app/product-readonly-release.cjs",
     "preview:fixture": "node app/native-public-release.cjs --fixture",
-    "test": "node --require ./qa/Loopback-Only.cjs --test qa/release-controls.test.cjs app/native-recorded-exhibit-route.test.cjs qa/product.test.cjs baseline/app/native-generic-action.test.cjs qa/combined-boundary.test.cjs baseline/app/native-generic-release-hardening.test.cjs qa/actual-history-integration.test.cjs qa/contract-build-pins.test.cjs",
+    "test": "node --require ./qa/Loopback-Only.cjs --test qa/release-controls.test.cjs app/native-recorded-exhibit-route.test.cjs qa/product.test.cjs baseline/app/native-generic-action.test.cjs qa/combined-boundary.test.cjs baseline/app/native-generic-release-hardening.test.cjs qa/actual-history-integration.test.cjs qa/contract-build-pins.test.cjs qa/public-native-round-readonly.test.cjs qa/public-readonly-round-desk.test.cjs qa/product-readonly-integrated.test.cjs qa/product-custom.test.cjs qa/inspector-actual-replay.test.cjs qa/hosted-release.test.cjs",
     "preview:product": "node app/native-public-release.cjs --product-fixture",
     "preview:combined": "node app/native-public-release.cjs --combined-fixture",
     "verify:contract-source": "node qa/verify-contract-build.cjs",
-    "verify:contract-wasm": "node qa/verify-contract-build.cjs --wasm"
+    "verify:contract-wasm": "node qa/verify-contract-build.cjs --wasm",
+    "preview:read-only-held": "node app/public-readonly-round-desk-HELD.cjs",
+    "preview:read-only": "node app/product-readonly-release.cjs",
+    "build:pages": "node cloudflare/build.cjs",
+    "test:pages": "node --require ./qa/Loopback-Only.cjs --test cloudflare/browser-runtime.test.cjs qa/branded-ux.test.cjs"
+  },
+  "overrides": {
+    "@stellar/stellar-sdk": {
+      "axios": "1.22.0"
+    },
+    "@stellar/varial-sdk": {
+      "semver": "7.8.6"
+    }
   }
 }

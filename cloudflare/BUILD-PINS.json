@@ -1,0 +1,31 @@
+{
+  "scope": "Static public candidate, no deployment, no server action",
+  "sdkVersion": "17.5.0",
+  "sdkBundleSha256": "22e181ee26d454b446b6ce1906842d007d59a3747d9e6a87109c45749eb367d7",
+  "third": [
+    {
+      "name": "buffer",
+      "version": "6.0.3",
+      "sha256": "c25853fd31addfce188b01061fe85bfe667d5fb6c7a7bbb1c83d0ddfd8627acc"
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182"
+    },
+    {
+      "name": "ieee754",
+      "version": "1.2.1",
+      "sha256": "fe3e2b20c1ebb57c3b390c8f685ad1e04e6f493517fa7e432f4351bb77a1a4d0"
+    }
+  ],
+  "sourceModules": {
+    "operator-model.cjs": "19862d17476115be0deaed5f63ef3234f617ac01a3941c4ffb33b8ea5167b4f1",
+    "round-accounting.cjs": "a68969f8a923cca3b886a008f10120c317a047898b62d63d83796abff9501e65",
+    "product-model.cjs": "131e9ab34573768bfe4ff17a92bbf1f2ff658ea22a933f50cd2f15ceb7c63450",
+    "product-view.cjs": "a82e2a682ede2a1dda78f54a4e256c6d28445fce0398bf4433ad4dc2e1cadd5b",
+    "public-native-round-readonly.cjs": "22c78455fd7630bc7ad80aad41d534f2a5aa16dac7c9346afc98942f5e00142b"
+  },
+  "bundleSha256": "90527df64247b9f5c793106030ac043ebb77ce279f416f57bc69dfcf2da9dc66",
+  "actualDirectCorsVerified": false
+}

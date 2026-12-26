@@ -1,0 +1,99 @@
+{
+  "schema": "roundclose/branded-ux-browser-qualification/v1",
+  "scope": "Independent actual local-browser test on exact R2 static presentation, followed by signed-out production asset and header verification.",
+  "staticArchiveSha256": "c76f3d0c85c9965c7405119112be39754e18e7dc0dc3fc47c7169e304826537a",
+  "staticManifestSha256": "7d067eff4751ac1707be958ee72643ba4fed98f9be226e83899bae51b9a6be21",
+  "viewportWidthsPx": [
+    320,
+    390,
+    1440
+  ],
+  "sixRoutesChecked": [
+    "home",
+    "workspace",
+    "evidence",
+    "guide",
+    "inspect",
+    "historical exhibit"
+  ],
+  "navigation": {
+    "links": [
+      "Workspace",
+      "Evidence",
+      "Inspect live round",
+      "Guide"
+    ],
+    "logoHome": true,
+    "activeState": true,
+    "keyboardFocus": true,
+    "consistentHistoricalHeader": true,
+    "horizontalClipping": false,
+    "intentionalTwoByTwoSmallScreenLayout": true
+  },
+  "functionalChecks": [
+    "default approval",
+    "timeout",
+    "rejection",
+    "custom 16 desktop",
+    "custom 2 mobile",
+    "manifest export",
+    "tamper refusal",
+    "manifest import",
+    "close",
+    "invalid inspector refusal"
+  ],
+  "distinctEvidenceReceiptLinks": 13,
+  "historicalExhibitLinks": 4,
+  "unexpectedNetworkRequests": 0,
+  "javascriptErrors": 0,
+  "actualRpcInvocations": 0,
+  "walletOrWrite": false,
+  "productionR2Verification": {
+    "canonicalOrigin": "https://roundclose.dolepee.com",
+    "checkedAtStart": "2026-12-26T10:33:56Z",
+    "checkedAtEnd": "2026-12-26T10:33:59Z",
+    "rolloutId": "6aaaccd6",
+    "staticManifestSha256": "7d067eff4751ac1707be958ee72643ba4fed98f9be226e83899bae51b9a6be21",
+    "publicAssetFilesMatched": 11,
+    "securityHeadersMatched": true,
+    "sixHtmlRoutesMatched": true,
+    "distinctEvidenceReceiptLinks": 13,
+    "historicalExhibitLinks": 4,
+    "privatePathsStatus": 404,
+    "initialPropagationMismatchResolvedWithoutMutation": true,
+    "actualRpcInvocations": 4,
+    "priorPublicInspectorQualificationLedger": 6451284,
+    "priorPublicInspectorQualificationTime": "2026-12-26T10:14:40Z",
+    "priorPublicInspectorRelease": "before R2 presentation refinement",
+    "actualR2PublicBrowserQualification": {
+      "checkedAt": "2026-12-26T10:35:15Z",
+      "viewportPx": 390,
+      "navigation": "Four exact links, 2x2, 44px targets, no overflow",
+      "practice": "Approval, timeout, rejection, custom2, export, tamper refusal, import, close",
+      "distinctEvidenceReceiptLinks": 13,
+      "historicalExhibitLinks": 4,
+      "unexpectedRequests": 0,
+      "javascriptErrors": 0,
+      "actualInspector": {
+        "ledger": 6451531,
+        "headerHash": "3d07ef04510670df1f7e59cadeae88f48eb811118ef3e8f321fbe3497632d720",
+        "committedStroops": "9000000",
+        "paidStroops": "8000000",
+        "refundedStroops": "1000000",
+        "remainingStroops": "0",
+        "nativeBalanceStroops": "0",
+        "closed": true,
+        "decision": "Approved",
+        "preflights": 3,
+        "applicationRequests": [
+          "getNetwork",
+          "getLedgerEntries",
+          "getLedgers",
+          "Horizon"
+        ],
+        "allStatus": 200,
+        "walletOrWrite": false
+      }
+    }
+  }
+}

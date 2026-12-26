@@ -49,7 +49,7 @@ test('integrated only on existing local product evidence page; no new product li
  const r=await fetch(s.origin+'/evidence'), b=await r.text();
  a.equal(r.status,200);a.match(b,/Cryptographically checked funding record/);a.match(b,/At the exact funding ledger 6,404,760, not a current account reading/);
  a.match(b,/Native XLM transfer committed by receipt metadata/);a.match(b,/does not recheck the network, establish present reviewer eligibility, or prove a held payout/);
- a.equal((b.match(/href="https:\/\/horizon-testnet.stellar.org\/transactions\//g)||[]).length,6);
+ a.equal((b.match(/href="https:\/\/horizon-testnet.stellar.org\/transactions\//g)||[]).length,13);
  a.equal((b.match(/No verified receipt in this exhibit yet/g)||[]).length,3);
  a.ok(b.indexOf('Closed and reconciled.')<b.indexOf('Funding verified.')&&b.indexOf('Funding verified.')<b.indexOf('Simulated, not deployed.'));
  a.match(b,/Simulated, not deployed/);a.match(b,/0.3533193 XLM/);a.match(b,/Unsigned envelope hash \(not a transaction receipt\)/);a.match(b,/No fee was paid, no contract was deployed, and no held award was paid/);a.match(b,/did not complete the fresh public-state check/);
@@ -75,4 +75,14 @@ test('unified proof presentation has Home and Evidence return paths; immutable o
   a.equal((await fetch(s.origin+'/')).status,200);a.equal((await fetch(s.origin+'/evidence')).status,200);
   a.equal((await fetch(s.origin+'/proof/recorded-timeout',{method:'POST'})).status,405);
  }finally{await s.close();}
+});
+
+test('completed approved round uses exact seven receipts and final zero balance',async()=>{
+ const e=readEvidence().sbr7q;a.equal(e.receipts.length,7);a.equal(e.closeReceipt,e.receipts[6].hash);a.equal(e.state.closed,true);a.equal(e.state.funded,'9000000');a.equal(e.state.paid,'8000000');a.equal(e.state.refunded,'1000000');a.equal(e.state.remaining,'0');a.equal(e.state.nativeBalance,'0');a.equal(e.state.approvalCount,2);
+ const s=await start({productFixture:true});try{const html=await(await fetch(s.origin+'/evidence')).text();a.match(html,/Clear and held awards paid/);a.match(html,/Closed and fully reconciled/);a.doesNotMatch(html,/Final refund not yet verified/);a.match(html,/6,448,351/);a.match(html,/0.8 test XLM paid, 0.1 returned to the fixed sponsor, 0 remaining and native balance zero/);for(const r of e.receipts)a.ok(html.includes(r.hash));a.equal((await fetch(s.origin+'/evidence/sbr7q/held.json')).status,404);const home=await(await fetch(s.origin+'/')).text();a.match(home,/0.8 test XLM paid across clear and held awards/);a.doesNotMatch(home,/A held award payout is not yet verified/);}finally{await s.close();}
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'rc-sbr7q-mutations-'));try{
+  const base=path.join(root,'evidence');fs.cpSync(path.join(__dirname,'..','evidence'),base,{recursive:true});const dir=path.join(base,'sbr7q');
+  for(const name of ['index','close-public-card','final-state-derived',...e.receipts.map(r=>r.stage)]){const f=path.join(dir,name+'.json'),b=fs.readFileSync(f);fs.appendFileSync(f,' ');a.throws(()=>readEvidence(base));fs.writeFileSync(f,b);}
+  const f=path.join(dir,'index.json'),b=fs.readFileSync(f),v=JSON.parse(b);v.state.closed=false;v.state.refunded='0';v.state.remaining='1000000';fs.writeFileSync(f,JSON.stringify(v));a.throws(()=>readEvidence(base));fs.writeFileSync(f,b);a.equal(readEvidence(base).sbr7q.state.closed,true);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

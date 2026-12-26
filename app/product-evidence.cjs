@@ -48,6 +48,6 @@ function readEvidence(base=path.join(__dirname,'..','evidence')){
  const unsignedSimulation=readPinned('unsigned-simulation-note.json');
  const u=unsignedSimulation;
  requireThat(u.schema==='roundclose/retrospective-unsigned-simulation-note/v1'&&u.network==='Stellar Testnet'&&u.date==='2026-12-24'&&U(u.simulationLedger)&&StrKey.isValidContract(u.prospectiveRound)&&u.prospectiveRound!==old.round&&u.prospectiveRound!==recent.round&&H(u.unsignedEnvelopeHash)&&H(u.responseTextDigest)&&H(u.assembledXdrDigest)&&amount(u.estimatedFeeStroops)&&BigInt(u.estimatedFeeStroops)>0n&&u.signatureCount===0&&Date.parse(u.observedAt)<Date.parse(u.expiredAt)&&u.visibleLabSuccessReported===true&&u.offlineSdkReassemblyReported===true&&u.retired===true&&['currentPublicStateVerified','transportCertified','exactClickTimingVerified','transactionReceiptVerified','feePaid','deployed','funded','heldPayoutVerified','signAuthority'].every(k=>u[k]===false));
- return {old,recent,history,unsignedSimulation:Object.freeze(u)};
+ return {old,recent,history,unsignedSimulation:Object.freeze(u),sbr7q:require('./sbr7q-recorded-evidence.cjs').readSbr7q(base)};
 }
 module.exports={readEvidence,validateLegacy,validateOrdinary,receiptUrl,format};

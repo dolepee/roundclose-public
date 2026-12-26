@@ -8,6 +8,8 @@ Direct dependencies:
 - `@stellar/varial-sdk` 7.0.0: Apache-2.0 (previously Freighter; the upstream package's NOTICE.md is retained below), [Stellar wallet SDK](https://github.com/stellar/freighter).
 - `soroban-sdk` 25.1.0: Apache-2.0, [upstream versioned license](https://github.com/stellar/rs-soroban-sdk/blob/v25.1.0/LICENSE). Cargo.lock pins the contract and native-harness dependencies.
 
+The optional Cloudflare Pages build generates a static distribution with the exact upstream default browser SDK bundle and pinned buffer, base64-js and ieee754 modules. The build emits LICENSES.txt containing the upstream licenses and the original MIT license. The generated assets are not source repository inputs.
+
 When redistributing built dependencies or using an optional local QA fixture which serves an installed SDK asset, retain the applicable original licenses, attribution and any upstream notice files from those dependencies. This source release does not include an actual public wallet/signing route. Full Apache-2.0 terms are at https://www.apache.org/licenses/LICENSE-2.0 .
 
 ## Upstream @stellar/stellar-sdk 17.5.0 LICENSE (verbatim package text)

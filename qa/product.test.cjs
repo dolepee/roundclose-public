@@ -64,7 +64,7 @@ test('product fixture routes, origin + per-session CSRF, replay and old routes r
  a.equal((await fetch(origin+'/evidence',{method:'POST'})).status,405);
  a.equal((await fetch(origin+'/private-cap66')).status,404);
  a.equal((await fetch(origin+'/organizer')).status,404);
- const evidence=await(await fetch(origin+'/evidence')).text();a.equal((evidence.match(/href="https:\/\/horizon-testnet.stellar.org\/transactions\//g)||[]).length,6);a.match(evidence,/No verified receipt in this exhibit yet/);
+ const evidence=await(await fetch(origin+'/evidence')).text();a.equal((evidence.match(/href="https:\/\/horizon-testnet.stellar.org\/transactions\//g)||[]).length,13);a.match(evidence,/No verified receipt in this exhibit yet/);
  a.equal((await fetch(origin+'/participant/paired-testnet')).status,200);
  a.equal((await fetch(origin+'/participant/native-testnet')).status,200);
  }finally{await server.close();}
